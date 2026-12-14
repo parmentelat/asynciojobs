@@ -5,15 +5,13 @@ all: doc
 # * for type hints - this is rather crucial
 # https://github.com/agronholm/sphinx-autodoc-typehints
 doc:
-	pip install ".[doc]" ".[graph]"
-	$(MAKE) -C sphinx $@
+	uv run --extra doc --extra graph --extra readthedocs $(MAKE) -C sphinx $@
 
 .PHONY: doc
 
 ########## tests
 tests:
-	pip install ".[tests]"
-	pytest
+	uv run --extra tests --extra graph pytest
 
 .PHONY: tests
 
