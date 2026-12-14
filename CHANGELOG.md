@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.22.0 - 2026 Dec 14
+
+- no user-facing change
+- use uv instead of conda for develop
+- use 3.15 for building the docs on rtd
+
 ## 0.21.3 - 2025 Jun 26
 
 - expose set_debug() in the public API
