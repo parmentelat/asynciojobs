@@ -45,7 +45,7 @@ pip install asynciojobs
 
 - `pip install "asynciojobs[graph]"`
   if you intend on using graphviz for visualizing graphs in notebooks
-- `pip install "asynciojobs[ordered]"
+- `pip install "asynciojobs[ordered]"`
   if you want asynciojobs to create ordered sets instead of regular sets
 - see also `pyproject.toml` for other more dev-oriented extra deps
 
