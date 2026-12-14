@@ -1,5 +1,13 @@
 *.pyc
-sphinx
+# outputs of the doc build
+.DS_Store
+sphinx/_build
+sphinx/source
+sphinx/*.dot
+sphinx/README-eval.ipynb
+sphinx/readme
+sphinx/readme-nested
+sphinx/readme.png
 tests/__pycache__
 build
 asynciojobs.egg-info
