@@ -11,22 +11,28 @@ keywords = [
     'asyncio', 'dependency', 'dependencies',
     'jobs', 'scheduling', 'orchestration',
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     # none for now
 ]
 
 [project.optional-dependencies]
-graph = ["graphviz"]
-ordered = ["ordered-set"]
-tests = ["pytest"]
+graph = ["graphviz>=0.20"]
+ordered = ["ordered-set>=4"]
+
+
+# for developers only; these are not part of the published metadata
+[dependency-groups]
+# installed by default by 'uv sync' and 'uv run'
+dev = [{include-group = "tests"}]
+tests = ["pytest>=9.0.3"]
 # this is to update the doc locally (i.e. the .md from the .ipynb)
 doc = ["nbstripout", "jupyter", "nbconvert"]
 # this is to produce the doc on readthedocs
 readthedocs = [
     "sphinx-autodoc-typehints",
     "myst-parser",
-    "recommonmark"
+    "recommonmark",
 ]
 
 

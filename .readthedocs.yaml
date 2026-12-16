@@ -15,5 +15,5 @@ python:
     # uses the versions pinned in uv.lock
     - method: uv
       command: sync
-      extras:
+      groups:
         - readthedocs
