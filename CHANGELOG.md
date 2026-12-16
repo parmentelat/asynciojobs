@@ -1,5 +1,13 @@
 # ChangeLog
 
+## 0.23.0 - 2026 Dec 16
+
+- python-3.10 or higher is now required
+- fix the `ordered` extra, that had no effect
+- development dependencies are now dependency groups;
+  the `tests`, `doc` and `readthedocs` extras are gone
+- a couple cosmtic fixes in the doc
+
 ## 0.22.0 - 2026 Dec 14
 
 - no user-facing change
