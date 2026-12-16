@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      # one pull request for all routine updates
+      version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      # one pull request for all security fixes
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
