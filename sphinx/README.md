@@ -1015,13 +1015,13 @@ s.graph()
 
 
     
-![svg](README-eval_files/README-eval_127_0.svg)
+![svg](README_files/README_127_0.svg)
     
 
 
 
 In a regular notebook, that is all you need to do to see the scheduler's graph.
-In the case of this README though, once rendered on `readthedocs.io` the graph has got lost in translation, so please read on to see that graph.
+The next section shows how to save such a graph as a picture file.
 
 ### Visualization - the long way : `Scheduler.export_as_dotfile()`
 

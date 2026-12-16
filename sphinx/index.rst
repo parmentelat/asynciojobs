@@ -4,7 +4,7 @@
    contain the root `toctree` directive.
 
 asynciojobs: add dependencies order between coroutines
-=====================================================
+======================================================
 
 Contents:
 

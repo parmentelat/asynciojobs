@@ -831,15 +831,17 @@ class PureScheduler:                                    # pylint: disable=r0902
         recommended that intrusive cleanup be made part of separate, explicit
         methods.
 
-        :Note: typically in apssh for example, several jobs sharing the same ssh
-        connection need to arrange for that connection to be kept alive across
-        an entire scheduler lifespan, and closed later on. Historically there
-        had been an attempt to deal with this automagically, through the present
-        shutdown mechanism. However, this turned out to be the wrong choice, as
-        the choice of closing connections needs to be left to the user.
-        Additionally, with nested schedulers, this can become pretty awkward.
-        Closing ssh connections is now to be achieved explicitly through a call
-        to a specific apssh function.
+        .. note::
+
+           Typically in apssh for example, several jobs sharing the same ssh
+           connection need to arrange for that connection to be kept alive across
+           an entire scheduler lifespan, and closed later on. Historically there
+           had been an attempt to deal with this automagically, through the present
+           shutdown mechanism. However, this turned out to be the wrong choice, as
+           the choice of closing connections needs to be left to the user.
+           Additionally, with nested schedulers, this can become pretty awkward.
+           Closing ssh connections is now to be achieved explicitly through a call
+           to a specific apssh function.
 
         Returns:
           bool: True if all the
@@ -1302,7 +1304,7 @@ class PureScheduler:                                    # pylint: disable=r0902
         As a general rule, ``asynciojobs`` has a support for producing
         `DOT Format`_ but stops short of actually importing ``graphviz``
         that can be cumbersome to install, but for the notable exception
-        of the :meth:graph() method. See that method for how
+        of the :meth:`graph()` method. See that method for how
         to convert a ``PureScheduler`` instance into a native ``DiGraph``
         instance.
 
@@ -1312,8 +1314,8 @@ class PureScheduler:                                    # pylint: disable=r0902
 
         .. _Python wrapper library: https://graphviz.readthedocs.io/en/stable/
 
-        .. _Wikipedia on DOT: https://en.wikipedia.org/wiki/
-DOT_%28graph_description_language%29
+        .. _Wikipedia on DOT:
+           https://en.wikipedia.org/wiki/DOT_%28graph_description_language%29
         """
         self._set_sched_ids()
         return "digraph asynciojobs" + self._dot_body(DotStyle())

@@ -12,14 +12,15 @@ readme-strip:
 	nbstripout README.ipynb
 
 README.md: README-eval.ipynb
-	jupyter nbconvert --to markdown README-eval.ipynb --stdout > $@ || rm $@
+	rm -rf README_files
+	jupyter nbconvert --to markdown README-eval.ipynb --output $@
 
 README-eval.ipynb: readme-strip README.ipynb
 	jupyter nbconvert --ExecutePreprocessor.timeout=600 --to notebook --execute README.ipynb
 	mv -f README.nbconvert.ipynb README-eval.ipynb
 
 readme-clean:
-	rm -f README.md README-eval.ipynb
+	rm -rf README.md README_files README-eval.ipynb
 
 .PHONY: readme readme-clean readme-strip
 
