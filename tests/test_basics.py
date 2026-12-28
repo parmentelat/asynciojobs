@@ -6,6 +6,8 @@
 tests for the asynciojobs package
 """
 
+import io
+import contextlib
 import time
 import math
 import asyncio
@@ -248,6 +250,25 @@ class Tests(unittest.TestCase):
     def test_exc_critical_f(self): return self._test_exc_critical(False)
 
     def test_exc_critical_t(self): return self._test_exc_critical(True)
+
+    def test_exc_critical_emergency_exit_names_job(self):
+        # The "Emergency exit upon exception in critical job" feedback
+        # must identify the critical job(s) that failed (issue #16),
+        # not just print a bare scheduler-level message.
+        a1, a2 = SLJ(1), J(co_exception(0.5),
+                           label='critical boom', critical=True)
+        sched = PureScheduler(a1, a2, verbose=False)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertFalse(sched.run())
+        emergency_lines = [line for line in buf.getvalue().splitlines()
+                           if 'Emergency exit upon exception' in line]
+        self.assertTrue(emergency_lines,
+                         'no Emergency exit feedback printed')
+        self.assertTrue(any('critical boom' in line
+                            for line in emergency_lines),
+                        'Emergency exit feedback does not name the '
+                        'failed critical job: %r' % (emergency_lines,))
 
     ####################
     def test_sequence1(self):

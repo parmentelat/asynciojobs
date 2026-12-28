@@ -1029,9 +1029,12 @@ class PureScheduler:                                    # pylint: disable=r0902
             await self._tidy_tasks_exception(done)
             # do we have at least one critical job with an exception ?
             critical_failure = False
+            critical_jobs = []
             for done_task in done:
                 done_job = done_task._job               # pylint: disable=W0212
                 if done_job.raised_exception():
+                    if done_job.is_critical():
+                        critical_jobs.append(done_job)
                     critical_failure = critical_failure \
                         or done_job.is_critical()
                     extra = "non-" if not done_job.is_critical() else ""
@@ -1046,7 +1049,8 @@ class PureScheduler:                                    # pylint: disable=r0902
                 await self.co_shutdown()
                 self._failed_critical = True
                 await self._feedback(
-                    None, "Emergency exit upon exception in critical job",
+                    critical_jobs,
+                    "Emergency exit upon exception in critical job",
                     force=True)
                 return False
 
