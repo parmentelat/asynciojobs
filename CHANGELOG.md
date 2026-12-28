@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 0.24.0 - 2026 Dec 28
+
+- display the names of failed critical jobs (#16)
+
 ## 0.23.0 - 2026 Dec 16
 
 - python-3.10 or higher is now required
