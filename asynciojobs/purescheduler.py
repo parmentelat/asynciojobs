@@ -1028,15 +1028,12 @@ class PureScheduler:                                    # pylint: disable=r0902
             # clear the exception(s) in done
             await self._tidy_tasks_exception(done)
             # do we have at least one critical job with an exception ?
-            critical_failure = False
-            critical_jobs = []
+            failed_critical_jobs = []
             for done_task in done:
                 done_job = done_task._job               # pylint: disable=W0212
                 if done_job.raised_exception():
                     if done_job.is_critical():
-                        critical_jobs.append(done_job)
-                    critical_failure = critical_failure \
-                        or done_job.is_critical()
+                        failed_critical_jobs.append(done_job)
                     extra = "non-" if not done_job.is_critical() else ""
                     await self._feedback(
                         done_job,
@@ -1044,12 +1041,12 @@ class PureScheduler:                                    # pylint: disable=r0902
                     # make sure these ones show up even if not in debug mode
                     if DEBUG:
                         self._show_task_stack(done_task, "DEBUG")
-            if critical_failure:
+            if failed_critical_jobs:
                 await self._tidy_tasks(pending)
                 await self.co_shutdown()
                 self._failed_critical = True
                 await self._feedback(
-                    critical_jobs,
+                    failed_critical_jobs,
                     "Emergency exit upon exception in critical job",
                     force=True)
                 return False
